@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <?!= include('CSS'); ?>
+  </head>
+  <body>
+    <div id="appRoot" class="app-root">
+      <section class="loading-screen">
+        <div class="brand-mark">POS</div>
+        <h1>Memuat aplikasi...</h1>
+        <p>Mohon tunggu sebentar.</p>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        window.setTimeout(function () {
+          var root = document.getElementById('appRoot');
+          if (!root) return;
+          var text = root.textContent || '';
+          if (text.indexOf('Memuat aplikasi') === -1) return;
+          root.innerHTML =
+            '<main class="login-shell">' +
+              '<section class="login-card">' +
+                '<div class="login-brand">' +
+                  '<div class="brand-mark login-logo">POS</div>' +
+                  '<h1>Aplikasi belum berhasil dimuat</h1>' +
+                  '<p>Halaman berhenti terlalu lama di layar loading.</p>' +
+                '</div>' +
+                '<div class="alert alert-error">' +
+                  'Kode aplikasi utama belum berjalan. Pastikan file terbaru sudah disimpan, deployment Web App memakai versi terbaru, lalu buka ulang URL /exec.' +
+                '</div>' +
+                '<button class="btn btn-primary" type="button" onclick="window.location.reload()">Muat ulang</button>' +
+              '</section>' +
+            '</main>';
+        }, 15000);
+      })();
+    </script>
+
+    <?!= include('JS'); ?>
+  </body>
+</html>
